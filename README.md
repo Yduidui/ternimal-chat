@@ -1,6 +1,8 @@
 # Terminal Chat v2.0
 
-A retro terminal-style real-time chat application with CRT aesthetic.
+一个复古终端风格的实时聊天应用，采用 CRT 扫描线和 Matrix 数字雨视觉效果。
+
+Terminal Chat 是一个轻量级的点对点聊天室，模拟经典终端界面。用户通过访问密钥登录后，可以与另一名用户进行实时文字聊天。支持文件传输、语音录制、表情包、投票、阅后即焚等功能。整个界面采用深色背景、绿色荧光字体、扫描线覆盖层，营造出黑客电影般的沉浸式体验。
 
 ## Features
 
