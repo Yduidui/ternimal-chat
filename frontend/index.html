@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TERMINAL v2.0</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="matrix-bg"></canvas>
+  <div id="scanlines"></div>
+  <div id="crt-overlay"></div>
+
+  <div id="login-screen" class="screen active">
+    <div class="terminal-window">
+      <div class="terminal-header">
+        <span class="terminal-title">SECURE TERMINAL v2.0</span>
+        <span class="terminal-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span>
+      </div>
+      <div class="terminal-body">
+        <div id="boot-log"></div>
+        <div id="key-input-area" class="hidden">
+          <div class="input-line">
+            <span class="prompt">&gt; ENTER ACCESS KEY: </span>
+            <input type="password" id="key-input" autocomplete="off" spellcheck="false">
+            <span class="cursor">&#9608;</span>
+          </div>
+          <div id="auth-message" class="hidden"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="chat-screen" class="screen">
+    <div class="terminal-window chat-window">
+      <div class="terminal-header">
+        <span class="terminal-title">TERMINAL v2.0 | <span id="status-text">CONNECTING...</span> | USERS: <span id="user-count">0</span>/2</span>
+        <span class="terminal-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span>
+      </div>
+      <div class="terminal-body">
+        <div id="messages"></div>
+        <div id="typing-indicator" class="hidden"></div>
+        <div class="input-area">
+          <div class="input-toolbar">
+            <button id="emoji-btn" class="toolbar-btn">EMOJI:</button>
+            <button id="upload-btn" class="toolbar-btn">UPLOAD:</button>
+            <button id="mic-btn" class="toolbar-btn">MIC:</button>
+          </div>
+          <div id="emoji-panel" class="emoji-panel hidden">
+            <div class="emoji-grid">
+              <span class="emoji-item">&#128512;</span><span class="emoji-item">&#128513;</span><span class="emoji-item">&#128514;</span><span class="emoji-item">&#128515;</span><span class="emoji-item">&#128516;</span><span class="emoji-item">&#128517;</span><span class="emoji-item">&#128518;</span><span class="emoji-item">&#128519;</span><span class="emoji-item">&#128520;</span><span class="emoji-item">&#128521;</span>
+              <span class="emoji-item">&#128522;</span><span class="emoji-item">&#128523;</span><span class="emoji-item">&#128524;</span><span class="emoji-item">&#128525;</span><span class="emoji-item">&#128526;</span><span class="emoji-item">&#128527;</span><span class="emoji-item">&#128528;</span><span class="emoji-item">&#128529;</span><span class="emoji-item">&#128530;</span><span class="emoji-item">&#128531;</span>
+              <span class="emoji-item">&#128077;</span><span class="emoji-item">&#128078;</span><span class="emoji-item">&#10084;</span><span class="emoji-item">&#128293;</span><span class="emoji-item">&#128640;</span><span class="emoji-item">&#127775;</span><span class="emoji-item">&#128163;</span><span class="emoji-item">&#128165;</span><span class="emoji-item">&#128680;</span><span class="emoji-item">&#128126;</span>
+              <span class="emoji-item">&#128081;</span><span class="emoji-item">&#128142;</span><span class="emoji-item">&#128147;</span><span class="emoji-item">&#127881;</span><span class="emoji-item">&#127942;</span><span class="emoji-item">&#128176;</span><span class="emoji-item">&#128640;</span><span class="emoji-item">&#128736;</span><span class="emoji-item">&#128295;</span><span class="emoji-item">&#128187;</span>
+              <span class="emoji-item">&#9749;</span><span class="emoji-item">&#127860;</span><span class="emoji-item">&#127828;</span><span class="emoji-item">&#127829;</span><span class="emoji-item">&#129361;</span><span class="emoji-item">&#127823;</span><span class="emoji-item">&#127827;</span><span class="emoji-item">&#127819;</span><span class="emoji-item">&#127820;</span><span class="emoji-item">&#129362;</span>
+            </div>
+          </div>
+          <div id="command-suggestions" class="hidden"></div>
+          <div class="input-line">
+            <span class="prompt" id="username-prompt">user@terminal:~$ </span>
+            <input type="text" id="msg-input" autocomplete="off" spellcheck="false">
+            <span class="cursor">&#9608;</span>
+          </div>
+          <input type="file" id="file-input" class="hidden">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
